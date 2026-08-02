@@ -7,9 +7,10 @@ Command line expense tracker written in Python
 - Add expense
 - Delete expense
 - View all expenses
-- View total
+- View total 
+- Save to JSON
+- Load saved expenses on startup
 
 ## Planned Features
 
-- Persistent saving
 - User interface improvement
