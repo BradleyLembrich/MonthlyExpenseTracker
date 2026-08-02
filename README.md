@@ -2,9 +2,14 @@
 
 Command line expense tracker written in Python
 
-## Planned Features
+## Features
 
 - Add expense
 - Delete expense
 - View all expenses
-- Show total
+- View total
+
+## Planned Features
+
+- Persistent saving
+- User interface improvement
