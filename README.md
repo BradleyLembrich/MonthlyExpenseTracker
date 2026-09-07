@@ -2,6 +2,10 @@
 
 A monthly expense tracker written in Python with both graphical and command-line interface options.
 
+## Screenshot
+
+![Monthly Expense Tracker](Screenshot.png)
+
 ## Features
 
 - Add expenses with a name and amount
@@ -18,6 +22,17 @@ A monthly expense tracker written in Python with both graphical and command-line
 - `cli.py` - Optional command-line interface
 - `expense_manager.py` - Expense and ExpenseManager classes, business logic, and file persistence
 
+## Data storage
+
+Expenses are stored locally in `expenses.json`.
+
+The file is created when expenses are saved.
+
+## Requirements
+
+- Python 3.10+
+- Tkinter
+
 ## Running the program
 
 ### GUI: (recommended)
@@ -31,14 +46,3 @@ python main.py
 ```bash
 python cli.py
 ```
-
-## Data storage
-
-Expenses are stored locally in `expenses.json`.
-
-The file is created when expenses are saved.
-
-## Requirements
-
-- Python 3.10+
-- Tkinter
