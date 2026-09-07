@@ -19,11 +19,14 @@ def get_menu_choice() -> int:
 
 def add_expense_cli(manager: ExpenseManager) -> None:
     while True:
-        name = input("Enter name (c to cancel): ")
+        name = input("Enter name (c to cancel): ").strip()
         if name.lower() == 'c':
             return
+        if not name:
+            print("Expense must have name. Try again.")
+            continue
         if manager.get_expense(name):
-            print("Name already exists, try again")
+            print("Name already exists. Try again.")
             continue
         while True:
             amount = input("Enter amount (c to cancel): ")
@@ -32,23 +35,23 @@ def add_expense_cli(manager: ExpenseManager) -> None:
             try:
                 amount = float(amount)
             except ValueError:
-                print("Invalid entry. Try again")
+                print("Invalid amount. Try again.")
                 continue
             if manager.add_expense(name, amount):
-                print(f"{name} added")
+                print(f"{name} added.")
                 return
-            print("Invalid entry. Try again")
+            print("Invalid amount. Try again.")
 
 
 def delete_expense_cli(manager: ExpenseManager) -> None:
     while True:
-        name = input("Enter name of expense to delete (c to cancel): ")
+        name = input("Enter name of expense to delete (c to cancel): ").strip()
         if name.lower() == 'c':
             return
         if manager.delete_expense(name):
-            print(f"{name} deleted")
+            print(f"{name} deleted.")
             return
-        print("No match found. Try again")
+        print("No match found. Try again.")
 
 
 def display_expenses_cli(manager: ExpenseManager) -> None:
@@ -56,7 +59,8 @@ def display_expenses_cli(manager: ExpenseManager) -> None:
     if not manager.expenses:
         print("None")
         return
-    for expense in manager.expenses:
+    sorted_expenses = sorted(manager.expenses, key=lambda expense: expense.name.casefold())
+    for expense in sorted_expenses:
         print(f"{expense.name}: ${expense.amount:,.2f}")
 
 
@@ -68,9 +72,9 @@ def display_total_cli(manager: ExpenseManager) -> None:
 def save_expenses_cli(manager: ExpenseManager) -> None:
     try:
         manager.save_expenses()
-        print("Expenses saved")
+        print("Save successful.")
     except OSError:
-        print("Unable to save expenses")
+        print("Save failed. Something went wrong.")
 
 
 def confirm_quit_cli(manager: ExpenseManager) -> bool:
@@ -78,16 +82,16 @@ def confirm_quit_cli(manager: ExpenseManager) -> bool:
         choice = input("Save before quitting (c to cancel)? (y/n) ")
         if choice.lower() == 'y':
             manager.save_expenses()
-            print("Expenses saved")
+            print("Save successful.")
             return True
         if choice.lower() == 'n':
             return True
         if choice.lower() == 'c':
             return False
-        print("Invalid entry. Try again")
+        print("Invalid entry. Try again.")
 
 
-def run_cli():
+def run_cli() -> None:
     manager = ExpenseManager()
     while True:
         choice = get_menu_choice()
@@ -104,10 +108,8 @@ def run_cli():
                 save_expenses_cli(manager)
             case 6:
                 if confirm_quit_cli(manager):        
-                    print("Quitting")    
+                    print("Goodbye.")    
                     break
 
 
 run_cli()
-
-

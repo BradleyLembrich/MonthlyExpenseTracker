@@ -1,32 +1,44 @@
-# Expense Tracker
+# Monthly Expense Tracker
 
-Expense tracker written in Python with both GUI and CLI options.
+A monthly expense tracker written in Python with both graphical and command-line interface options.
 
 ## Features
 
-- Add expenses
-- Delete expenses
-- View all expenses
-- View total (CLI only)
+- Add expenses with a name and amount
+- Delete existing expenses
+- View all expenses alphabetically
+- View the total amount of all expenses
 - Save and load expenses using JSON
 - Tkinter GUI
 - CLI
 
-## Planned Features
-
-- Show total in GUI
-- Show expenses in alphabetical order
-
 ## Project Structure
 
-- gui.py - Graphical interface
-- cli.py - Command-line interface
-- expense_manager.py - Expense class, business logic, file persistence
+- `main.py` - Default entry point: Tkinter graphical interface 
+- `cli.py` - Optional command-line interface
+- `expense_manager.py` - Expense and ExpenseManager classes, business logic, and file persistence
 
 ## Running the program
 
-GUI:
-python gui.py
+### GUI: (recommended)
 
-CLI:
+```bash
+python main.py
+```
+
+### CLI:
+
+```bash
 python cli.py
+```
+
+## Data storage
+
+Expenses are stored locally in `expenses.json`.
+
+The file is created when expenses are saved.
+
+## Requirements
+
+- Python 3.10+
+- Tkinter
